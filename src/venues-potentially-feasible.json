@@ -1,0 +1,91 @@
+[
+    {
+        "name": "Strathmore Park Community Centre",
+        "feasibility": "potentially feasible",
+        "comment": "Have never used this venue, but it's square meterage (200>) is good for a 50 person comp."
+    },
+    {
+        "name": "Newtown Park Function Rooms",
+        "feasibility": "potentially feasible",
+        "comment": "Overpriced and a bad shape.",
+        "link": "https://wellington.govt.nz/community-support-and-resources/resources-and-facilities/council-venues-for-hire/meetings-and-workshops/newtown-park-function-rooms"
+    },
+    {
+        "name": "Wellington Indian Association halls",
+        "feasibility": "potentially feasible",
+        "comment": "Probably feasible for Nats, a bit on the pricey side.",
+        "link": "https://www.wia.org.nz/venue-hire"
+    },
+    {
+        "name": "Evans Bay Intermediate School Hall",
+        "feasibility": "potentially feasible",
+        "comment": "From my venue inspection, it seems excellent. Have had problems with reply times though.",
+        "link": "https://www.ebis.school.nz/"
+    },
+    {
+        "name": "Wellington Pipe Band Hall",
+        "feasibility": "potentially feasible",
+        "comment": "Feasible for a 40 person comp and decent price.",
+        "link": "https://www.cwpipeband.com/hall"
+    },
+    {
+        "name": "Island Bay Presbyterian Church Auditorium",
+        "feasibility": "potentially feasible",
+        "comment": "Haven't been inside. Hall is 260 square metres. We were quoted $35 per hour.",
+        "features": [
+            "Projector"
+        ],
+        "link": "https://www.ibpc.org.nz/hire-our-facilities/"
+    },
+    {
+        "name": "Wellington Chinese Sports and Cultural Centre",
+        "feasibility": "potentially feasible",
+        "comment": "In photos, it looks good. They didn't reply to Jack's introductory email.",
+        "link": "https://www.wcscc.org.nz/facilities"
+    },
+    {
+        "name": "St Patrick's Kilbirnie Hall",
+        "feasibility": "potentially feasible",
+        "comment": "Looks good. Likely too expensive for local comps, might be suitable for Nats.",
+        "link": "https://www.stpats.school.nz/community/our-community/hall-hire"
+    },
+    {
+        "name": "Hutt Central School Hall",
+        "feasibility": "potentially feasible",
+        "comment": "Feasibility is unknown, Jack has sent them an email to check.",
+        "link": ""
+    },
+    {
+        "name": "St Patrick's Hall",
+        "feasibility": "potentially feasible",
+        "comment": "Photos look somewhat spartan, but could work. They aren't appearing to reply to emails about hiring their hall, but I will try again.",
+        "link": "https://www.neighbourly.co.nz/public/wellington/miramar/message/72332466"
+    },
+    {
+        "name": "Filipino Community Centre",
+        "feasibility": "potentially feasible",
+        "comment": "Court hire page appears to state that only members can hire its facilites. Might be worth emailing them to check.",
+        "link": "https://bulwagan.wixsite.com/filipinocommcentre/facilities"
+    },
+    {
+        "name": "Wellington Badminton Centre",
+        "feasibility": "potentially feasible",
+        "comment": "Has permanent bookings on Saturday, mostly free on Sundays. I was quoted $360 for a 12 hour hire on Sunday.",
+        "link": "https://www.badminton.net.nz/court-hire"
+    },
+    {
+        "name": "Johnsonville club",
+        "feasibility": "potentially feasible",
+        "comment": "Was used for NZ Cubing in the Capital 2025 and did well. No requirement for a member to endorse and be present for the entire event, which is a plus.",
+        "features": [
+            "Projector"
+        ],
+        "link": "https://www.jclub.co.nz/venuehire"
+    },
+    {
+        "name": "Mt Cook School hall",
+        "feasibility": "potentially feasible",
+        "comment": "Usure of how feasible it is. I plan to email d rates and availability.",
+        "link": ""
+    }
+]

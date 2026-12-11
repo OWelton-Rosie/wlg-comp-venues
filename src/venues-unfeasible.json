@@ -1,0 +1,134 @@
+[
+    {
+        "name": "Wellington College",
+        "feasibility": "unfeasible",
+        "comment": "Way too expensive.",
+        "link": "https://1867.co.nz/"
+    },
+    {
+        "name": "Knox Church",
+        "feasibility": "unfeasible",
+        "comment": "Welcome to Wellington 2024 venue; was perfect, but not available Sundays and has permanent bookings on Saturdays.",
+        "link": "https://www.knox.org.nz/bookings"
+    },
+    {
+        "name": "Te Papa",
+        "feasibility": "unfeasible",
+        "comment": "Way too expensive.",
+        "link": "https://www.takina.co.nz/organise/rooms-and-spaces"
+    },
+    {
+        "name": "Vogelmorn Hall",
+        "feasibility": "unfeasible",
+        "comment": "Too small.",
+        "link": "https://www.vogelmorn.nz/vogelmorn-hall"
+    },
+    {
+        "name": "Takina Convention Centre",
+        "feasibility": "unfeasible",
+        "comment": "Too expensive, (most likely even for a major).",
+        "link": "https://www.takina.co.nz/organise/rooms-and-spaces"
+    },
+    {
+        "name": "Public Trust Hall",
+        "feasibility": "unfeasible",
+        "comment": "Does not seem suited to our needs.",
+        "link": ""
+    },
+    {
+        "name": "Berhampore School Hall",
+        "feasibility": "unfeasible",
+        "comment": "Too expensive - $45/hour, comes with a $1,000 bond.",
+        "link": ""
+    },
+    {
+        "name": "Aro Valley Community Centre",
+        "feasibility": "unfeasible",
+        "comment": "Too small.",
+        "link": ""
+    },
+    {
+        "name": "Wellington High School Hall",
+        "feasibility": "unfeasible",
+        "comment": "Too big and expensive for a local competition.",
+        "link": ""
+    },
+    {
+        "name": "Ngaio Town Hall",
+        "feasibility": "unfeasible",
+        "comment": "Probably fine for 40 person comp, but insanely echoey even for a PBQ so don't use again.",
+        "link": "https://wellington.govt.nz/community-support-and-resources/resources-and-facilities/community-centres/locations/ngaio-town-hall"
+    },
+    {
+        "name": "Clyde Quay School Hall",
+        "feasibility": "unfeasible",
+        "comment": "Hall is currently out of order. Office are unable to provide dates of when it'll be available.",
+        "link": ""
+    },
+    {
+        "name": "The hub Poneke",
+        "feasibility": "unfeasible",
+        "comment": "Likely too expensive for a local comp, there are regular bookings on Saturdays.",
+        "link": "https://www.toituponeke.com/room-hire"
+    },
+    {
+        "name": "Petone Club",
+        "feasibility": "unfeasible",
+        "comment": "On the expensive side, has limited hours, need a member to endorse and be present for the entire event.",
+        "link": "https://www.petoneclub.co.nz/functions/"
+    },
+    {
+        "name": "National Library of New Zealand",
+        "feasibility": "unfeasible",
+        "comment": "Hideously expensive.",
+        "link": "https://natlib.govt.nz/visiting/wellington/venue-hire"
+    },
+    {
+        "name": "Wellington Girls' College",
+        "feasibility": "unfeasible",
+        "comment": "Not accepting bookings due to contruction work.",
+        "link": "https://wgc.school.nz/our-school/facilities-for-hire/"
+    },
+    {
+        "name": "Queen Margaret College Hall",
+        "feasibility": "unfeasible",
+        "comment": "Jack was quoted $500 per day, better venues can be found.",
+        "link": "https://www.qmc.school.nz/about/facilities/"
+    },
+    {
+        "name": "Brooklyn School Hall",
+        "feasibility": "unfeasible",
+        "comment": "Too small for our needs.",
+        "link": ""
+    },
+    {
+        "name": "South Wellington Intermediate School (SWIS) Hall",
+        "feasibility": "unfeasible",
+        "comment": "Unavailable.",
+        "link": ""
+    },
+    {
+        "name": "Newlands Community Centre",
+        "feasibility": "unfeasible",
+        "comment": "Too small, even for PBQ comps.",
+        "link": "https://wellington.govt.nz/community-support-and-resources/resources-and-facilities/community-centres/locations/newlands-community-centre"
+    },
+    {
+        "name": "Island Bay Surf Club",
+        "feasibility": "unfeasible",
+        "comment": "Way too expensive.",
+        "link": "https://octopus.org.nz/our-venues"
+    },
+    {
+        "name": "Island Bay Bowling Club",
+        "feasibility": "unfeasible",
+        "comment": "Too small and priced annoyingly.",
+        "link": "https://www.ibbc.co.nz/function-hire"
+    },
+    {
+        "name": "Lyall Bay Surf Club",
+        "feasibility": "unfeasible",
+        "comment": "Can't provide enough tables and chairs. Likely beyond our budget as well.",
+        "link": "https://www.lyallbayslsc.org.nz/venue-hire"
+    }
+]

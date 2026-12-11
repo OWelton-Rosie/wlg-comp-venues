@@ -1,0 +1,29 @@
+[
+    {
+        "name": "Karori Arts and Crafts centre",
+        "feasibility": "pbq",
+        "comment": "Good price, can fit up to 20 people",
+        "link": ""
+    },
+    {
+        "name": "Hataitai Centre (formerly Hataitai Bowling club)",
+        "feasibility": "pbq",
+        "comment": "Too small for normal comps, but fine for PBQ comps.",
+        "link": "https://hataitai.org.nz/hataitai-centre"
+    },
+    {
+        "name": "Brooklyn Community Centre",
+        "feasibility": "pbq",
+        "comment": "Too small for normal comps, but fine for PBQ comps.",
+        "link": "https://www.brooklyncommunitycentre.org.nz/"
+    },
+    {
+        "name": "KiwiClass",
+        "feasibility": "pbq",
+        "comment": "Used for OCFMC Wellington and did well.",
+        "features": [
+            "Wi-Fi"
+        ],
+        "link": "https://kiwiclass.org.nz/"
+    }
+]

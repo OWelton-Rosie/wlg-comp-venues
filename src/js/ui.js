@@ -1,14 +1,15 @@
-// this file does the rendering of venues which have been loaded by data.js and deals with UI interactions
-import { venues } from './data.js';
+// Render venue data and manage expandable feasibility categories.
 
 export const venueList = document.getElementById('venue-list');
 
+const changeRequestUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSeUL7smwdQPWHp1Xgl7rZnyWGPUghqX8f7n7u0uj4lg8JkvlA/viewform?usp=dialog';
+
 function normalizeFeasibility(feasibility) {
-    const key = feasibility.trim().toLowerCase();
-    if (key === 'pbq') return 'PBQ only';
-    return feasibility
-        .trim()
-        .split(' ')
+    const value = feasibility.trim().toLowerCase();
+    if (value === 'pbq') return 'PBQ only';
+
+    return value
+        .split(/\s+/)
         .map(word => word.charAt(0).toUpperCase() + word.slice(1))
         .join(' ');
 }
@@ -17,91 +18,114 @@ function getFeasibilityClass(feasibility) {
     return feasibility.trim().toLowerCase().replace(/\s+/g, '-');
 }
 
+function createElement(tag, className, text) {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text !== undefined) element.textContent = text;
+    return element;
+}
+
+function createVenueCard(venue) {
+    const card = createElement('article', 'venue-card');
+    const heading = createElement('h2', '', venue.name);
+    const feasibility = createElement(
+        'p',
+        getFeasibilityClass(venue.feasibility),
+        normalizeFeasibility(venue.feasibility)
+    );
+    const details = createElement('div', 'details');
+
+    card.append(heading, feasibility);
+    details.append(createElement('p', '', venue.comment || ''));
+
+    if (Array.isArray(venue.features) && venue.features.length) {
+        details.append(createElement('h3', '', 'Features:'));
+
+        const featureList = createElement('ul', 'venue-features');
+        venue.features.forEach(feature => {
+            featureList.append(createElement('li', '', feature));
+        });
+        details.append(featureList);
+    }
+
+    if (venue.link) {
+        const link = createElement('a', '', 'View website');
+        link.href = venue.link;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        details.append(link);
+    } else {
+        const notice = createElement('p', 'no-link');
+        const emphasis = document.createElement('strong');
+        emphasis.textContent = 'No website available (if you have found one, ';
+        const requestLink = createElement('a', '', 'request a change');
+        requestLink.href = changeRequestUrl;
+        requestLink.target = '_blank';
+        requestLink.rel = 'noopener noreferrer';
+        emphasis.append(requestLink, document.createTextNode(').'));
+        notice.append(emphasis);
+        details.append(notice);
+    }
+
+    card.append(details);
+    return card;
+}
+
+function createCategory(category, categoryVenues, searchActive) {
+    const expanded = category === 'feasible' || category === 'pbq' || searchActive;
+    const section = createElement('section', 'category');
+    const header = createElement('button', 'category-header', null);
+    const heading = createElement('span', '', `${normalizeFeasibility(category)} venues`);
+    const arrow = createElement('span', 'arrow');
+
+    header.type = 'button';
+    header.setAttribute('aria-expanded', String(expanded));
+    header.append(heading, arrow);
+    header.classList.add(expanded ? 'expanded' : 'collapsed');
+
+    const content = createElement('div', 'category-content');
+    content.hidden = !expanded;
+
+    categoryVenues
+        .slice()
+        .sort((a, b) => a.name.localeCompare(b.name, undefined, { sensitivity: 'base' }))
+        .forEach(venue => content.append(createVenueCard(venue)));
+
+    header.addEventListener('click', () => {
+        const isExpanded = header.getAttribute('aria-expanded') === 'true';
+        header.setAttribute('aria-expanded', String(!isExpanded));
+        header.classList.toggle('expanded', !isExpanded);
+        header.classList.toggle('collapsed', isExpanded);
+        content.hidden = isExpanded;
+    });
+
+    section.append(header, content);
+    return section;
+}
+
 export function displayVenues(list, searchActive = false) {
-    venueList.innerHTML = '';
+    if (!venueList) return;
+
+    const fragment = document.createDocumentFragment();
 
     if (!list.length) {
-        venueList.innerHTML = '<p>No venues found.</p>';
+        fragment.append(createElement('p', '', 'No venues found.'));
+        venueList.replaceChildren(fragment);
         return;
     }
 
-    const grouped = list.reduce((acc, v) => {
-        const key = v.feasibility.trim().toLowerCase();
-        if (!acc[key]) acc[key] = [];
-        acc[key].push(v);
-        return acc;
-    }, {});
-
-    const sortedCategories = Object.keys(grouped).sort((a, b) =>
-        a.localeCompare(b, undefined, { sensitivity: 'base' })
-    );
-
-    sortedCategories.forEach(category => {
-        const venuesInCategory = grouped[category];
-        venuesInCategory.sort((a, b) =>
-            a.name.localeCompare(b.name, undefined, { sensitivity: 'base' })
-        );
-
-        const categoryDiv = document.createElement('div');
-        categoryDiv.className = 'category';
-
-        // Expand if feasible/pbq OR if search is active
-        const defaultExpanded = category === 'feasible' || category === 'pbq' || searchActive;
-
-        const header = document.createElement('div');
-        header.className = 'category-header ' + (defaultExpanded ? 'expanded' : 'collapsed');
-        header.innerHTML = `<h1>${normalizeFeasibility(category)} venues</h1><span class="arrow"></span>`;
-
-        const content = document.createElement('div');
-        content.className = 'category-content';
-        content.style.display = defaultExpanded ? 'block' : 'none';
-
-        venuesInCategory.forEach(v => {
-            const card = document.createElement('div');
-            card.className = 'venue-card';
-
-            const feasibilityText = normalizeFeasibility(v.feasibility);
-            const feasibilityClass = getFeasibilityClass(v.feasibility);
-
-            const linkHTML = v.link
-                ? `<a href="${v.link}" target="_blank">View website</a>`
-                : `<p class="no-link"><i><strong>No website available (if you've found one, <a href="https://docs.google.com/forms/d/e/1FAIpQLSeUL7smwdQPWHp1Xgl7rZnyWGPUghqX8f7n7u0uj4lg8JkvlA/viewform?usp=dialog" target="_blank">request a change</a>).</strong></i></p>`;
-
-            const featuresHTML = v.features && v.features.length
-                ? `<h3>Features:</h3>
-                   <ul class="venue-features">
-                       ${v.features.map(f => `<li>${f}</li>`).join('')}
-                   </ul>`
-                : '';
-
-            card.innerHTML = `
-                <h2>${v.name}</h2>
-                <p class="${feasibilityClass}">${feasibilityText}</p>
-                <div class="details">
-                    <p>${v.comment}</p>
-                    ${featuresHTML}
-                    ${linkHTML}
-                </div>
-            `;
-            content.appendChild(card);
-        });
-
-        categoryDiv.appendChild(header);
-        categoryDiv.appendChild(content);
-        venueList.appendChild(categoryDiv);
+    const grouped = new Map();
+    list.forEach(venue => {
+        const category = venue.feasibility.trim().toLowerCase();
+        if (!grouped.has(category)) grouped.set(category, []);
+        grouped.get(category).push(venue);
     });
 
-    // Add toggle functionality
-    document.querySelectorAll('.category-header').forEach(header => {
-        header.addEventListener('click', () => {
-            const content = header.nextElementSibling;
-            const isCollapsed = content.style.display === 'none';
-            content.style.display = isCollapsed ? 'block' : 'none';
-            header.classList.toggle('collapsed', !isCollapsed);
-            header.classList.toggle('expanded', isCollapsed);
+    [...grouped.keys()]
+        .sort((a, b) => a.localeCompare(b, undefined, { sensitivity: 'base' }))
+        .forEach(category => {
+            fragment.append(createCategory(category, grouped.get(category), searchActive));
         });
-    });
+
+    venueList.replaceChildren(fragment);
 }
-
-// Initialize display on page load
-displayVenues(venues);

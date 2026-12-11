@@ -1,67 +1,44 @@
-/* Filters container */
 .filters {
     display: flex;
-    justify-content: center;
     flex-wrap: wrap;
+    justify-content: center;
     gap: 0.5rem;
     margin: 1rem 0;
 }
 
-/* Hide radio inputs */
 .filters input[type="radio"] {
-    display: none;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
 }
 
-/* -------------------- Dark mode -------------------- */
-body.dark-mode .filters label {
+.filters label {
     display: flex;
     align-items: center;
-    cursor: pointer;
-    background-color: #1f1f1f;
     padding: 0.5rem 1rem;
+    border: 1px solid var(--muted-text);
     border-radius: 20px;
-    border: 1px solid #444;
-    transition: all 0.2s ease;
-    color: #eee;
-    font-weight: 600;
-}
-
-body.dark-mode .filters label:hover {
-    background-color: #333;
-}
-
-body.dark-mode .filters input[type="radio"]:checked + span,
-body.dark-mode .filters input[type="radio"]:checked,
-body.dark-mode .filters label.active {
-    background-color: #00bfff;
-    color: #fff;
-    border-color: #00bfff;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.4);
-}
-
-/* -------------------- Light mode -------------------- */
-body.light-mode .filters label {
-    display: flex;
-    align-items: center;
+    background: var(--surface-bg);
+    color: var(--text);
     cursor: pointer;
-    background-color: #f0f0f0;
-    padding: 0.5rem 1rem;
-    border-radius: 20px;
-    border: 1px solid #ccc;
-    transition: all 0.2s ease;
-    color: #111;
     font-weight: 600;
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-body.light-mode .filters label:hover {
-    background-color: #e0e0e0;
+.filters label:hover {
+    filter: brightness(0.94);
 }
 
-body.light-mode .filters input[type="radio"]:checked + span,
-body.light-mode .filters input[type="radio"]:checked,
-body.light-mode .filters label.active {
-    background-color: #0077cc;
+.filters label.active {
+    border-color: var(--link);
+    background: var(--link);
     color: #fff;
-    border-color: #0077cc;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.filters label:focus-within {
+    outline: 3px solid var(--link);
+    outline-offset: 3px;
 }
