@@ -107,9 +107,9 @@ a:visited:hover {
     transition: background-color 0.2s ease;
 }
 
-.category-header h1 {
-    margin: 0;
+.category-header > span:first-child {
     font-size: 1.4em;
+    font-weight: 600;
 }
 
 .category-header .arrow {
