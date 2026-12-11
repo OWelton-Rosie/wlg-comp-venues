@@ -1,39 +1,46 @@
-// this file provides toggling between light and dark themes
+// Toggle the site theme while respecting the user's system preference.
 
 export function initThemeToggle() {
-    const toggleBtn = document.getElementById("theme-toggle");
+    const toggleButton = document.getElementById('theme-toggle');
+    if (!toggleButton) return;
 
-    // Detect system preference
-    const systemPrefersDark = () => window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const themeQuery = window.matchMedia('(prefers-color-scheme: dark)');
 
-    // Get saved theme, or null if none
-    let savedTheme = localStorage.getItem("theme");
-
-    // Determine current theme (saved > system)
-    let currentTheme = savedTheme || (systemPrefersDark() ? "dark" : "light");
-
-    // Function to apply a theme
-    function applyTheme(theme) {
-        document.body.classList.remove("light-mode", "dark-mode");
-        document.body.classList.add(`${theme}-mode`);
-        toggleBtn.textContent = theme === "light" ? "🌙 Dark Mode" : "☀️ Light Mode";
+    let savedTheme = null;
+    try {
+        savedTheme = localStorage.getItem('theme');
+    } catch (error) {
+        console.warn('Theme preference could not be read:', error);
     }
 
-    // Apply initial theme
+    let currentTheme = savedTheme || (themeQuery.matches ? 'dark' : 'light');
+
+    function applyTheme(theme) {
+        document.body.classList.toggle('dark-mode', theme === 'dark');
+        document.body.classList.toggle('light-mode', theme === 'light');
+        toggleButton.textContent = theme === 'light' ? '🌙 Dark Mode' : '☀️ Light Mode';
+    }
+
+    function saveTheme(theme) {
+        try {
+            localStorage.setItem('theme', theme);
+            savedTheme = theme;
+        } catch (error) {
+            console.warn('Theme preference could not be saved:', error);
+        }
+    }
+
     applyTheme(currentTheme);
 
-    // Toggle button logic
-    toggleBtn.addEventListener("click", () => {
-        currentTheme = currentTheme === "light" ? "dark" : "light";
+    toggleButton.addEventListener('click', () => {
+        currentTheme = currentTheme === 'light' ? 'dark' : 'light';
         applyTheme(currentTheme);
-        localStorage.setItem("theme", currentTheme);
+        saveTheme(currentTheme);
     });
 
-    // Listen for system theme changes
-    window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", e => {
-        if (!savedTheme) { // Only follow system if no manual override
-            currentTheme = e.matches ? "dark" : "light";
-            applyTheme(currentTheme);
-        }
+    themeQuery.addEventListener('change', event => {
+        if (savedTheme) return;
+        currentTheme = event.matches ? 'dark' : 'light';
+        applyTheme(currentTheme);
     });
-};
+}
