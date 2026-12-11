@@ -1,38 +1,40 @@
-// this file provides search functionality
+// Search venue names and comments, with keyboard shortcuts for quick access.
+
 export function initSearch(venues, displayFunction) {
     const searchInput = document.getElementById('search-input');
+    if (!searchInput) return;
 
-    // Detect if user is on macOS to show correct shortcut
-    const isMac = navigator.platform.toUpperCase().includes('MAC');
+    const platform = navigator.userAgentData?.platform || navigator.platform || '';
+    const isMac = platform.toUpperCase().includes('MAC');
     searchInput.placeholder = `Search venues (use '/' or ${isMac ? 'Cmd' : 'Ctrl'}+K)`;
 
-    // Filter venues as user types
     searchInput.addEventListener('input', () => {
-        const query = searchInput.value.toLowerCase();
+        const query = searchInput.value.trim().toLocaleLowerCase();
 
-        const filteredVenues = venues.filter(venue => {
-            return (
-                venue.name.toLowerCase().includes(query) ||
-                venue.comment.toLowerCase().includes(query)
-            );
+        const matches = venues.filter(venue => {
+            const name = String(venue.name || '').toLocaleLowerCase();
+            const comment = String(venue.comment || '').toLocaleLowerCase();
+            return name.includes(query) || comment.includes(query);
         });
 
-        // Pass `true` if search is active to expand matching categories
-        displayFunction(filteredVenues, query.length > 0);
+        displayFunction(matches, query.length > 0);
     });
 
-    // Keyboard shortcuts: '/' and Cmd+K / Ctrl+K
-    document.addEventListener('keydown', (e) => {
-        // Focus search bar when '/' is pressed (unless already typing)
-        if (e.key === '/' && document.activeElement !== searchInput) {
-            e.preventDefault();
+    document.addEventListener('keydown', event => {
+        const target = event.target;
+        const isTyping = target instanceof HTMLElement && (
+            target.isContentEditable ||
+            ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)
+        );
+
+        if (event.key === '/' && !isTyping && !event.altKey && !event.ctrlKey && !event.metaKey) {
+            event.preventDefault();
             searchInput.focus();
-            searchInput.select(); // highlight existing text
+            searchInput.select();
         }
 
-        // Focus search bar with Cmd+K (Mac) or Ctrl+K (Windows/Linux)
-        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-            e.preventDefault();
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+            event.preventDefault();
             searchInput.focus();
             searchInput.select();
         }
