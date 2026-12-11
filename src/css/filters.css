@@ -38,7 +38,7 @@
     color: #fff;
 }
 
-.filters input[type="radio"]:focus-visible + span {
+.filters label:focus-within {
     outline: 3px solid var(--link);
     outline-offset: 3px;
 }
