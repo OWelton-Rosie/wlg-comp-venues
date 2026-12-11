@@ -1,13 +1,19 @@
-// shared footer component
-const footerURL = 'https://wlg-comp-venues.pages.dev/footer.html'; // target URL
+// Load the shared footer from the same deployment as the current page.
 
-fetch(footerURL)
-  .then(response => {
-    if (!response.ok) throw new Error('Footer not found at ' + footerURL);
-    return response.text();
-  })
-  .then(data => {
-    const container = document.getElementById('footer');
-    if (container) container.innerHTML = data;
-  })
-  .catch(error => console.error('Error loading footer:', error));
+const footerContainer = document.getElementById('footer');
+
+if (footerContainer) {
+    fetch('./footer.html')
+        .then(response => {
+            if (!response.ok) {
+                throw new Error(`Footer request failed: HTTP ${response.status}`);
+            }
+            return response.text();
+        })
+        .then(markup => {
+            footerContainer.innerHTML = markup;
+        })
+        .catch(error => {
+            console.error('Unable to load the footer:', error);
+        });
+}
