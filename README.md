@@ -8,5 +8,5 @@ After I felt that the catalog would be better if it was in the form of a website
 - ~~Add search function~~
 - ~~Add light/dark mode?~~
 - ~~Add noscript message~~
-- Sep. JSONs?
-- Clean up CSS and JS
+- ~~Separate venue data into JSON files by feasibility category~~
+- ~~Clean up CSS and JS~~
