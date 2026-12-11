@@ -13,3 +13,5 @@ If you're keen to reuse my code to make a catalog for your region, you're more t
 - ~~Add search function~~
 - ~~Add light/dark mode?~~
 - ~~Add noscript message~~
+- Sep. JSONs?
+- Clean up CSS and JS
